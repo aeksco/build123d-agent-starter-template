@@ -1,4 +1,5 @@
-"""Export a model from models/<name>.py to build/<name>.{stl,step,obj,png}.
+"""Export a model from models/<name>.py to build/<ext>/<name>.<ext>
+(e.g. build/stl/<name>.stl, build/step/<name>.step, build/obj/..., build/png/...).
 
 The PNG is a shaded isometric render for a quick visual check.
 
@@ -32,20 +33,20 @@ def main() -> int:
         print(f"error: {args.name}.build() produced an invalid shape", file=sys.stderr)
         return 1
 
-    BUILD_DIR.mkdir(exist_ok=True)
-    stl_path = BUILD_DIR / f"{args.name}.stl"
-    step_path = BUILD_DIR / f"{args.name}.step"
-    export_stl(shape, str(stl_path))
-    export_step(shape, str(step_path))
-    obj_path = BUILD_DIR / f"{args.name}.obj"
-    export_obj(shape, str(obj_path))
-    png_path = BUILD_DIR / f"{args.name}.png"
-    render_isometric(shape, png_path)
+    paths = {}
+    for ext in ("stl", "step", "obj", "png"):
+        out_dir = BUILD_DIR / ext
+        out_dir.mkdir(parents=True, exist_ok=True)
+        paths[ext] = out_dir / f"{args.name}.{ext}"
+    export_stl(shape, str(paths["stl"]))
+    export_step(shape, str(paths["step"]))
+    export_obj(shape, str(paths["obj"]))
+    render_isometric(shape, paths["png"])
 
     bb = shape.bounding_box()
     print(f"volume: {shape.volume:.1f} mm^3")
     print(f"bbox:   {bb.size.X:.1f} x {bb.size.Y:.1f} x {bb.size.Z:.1f} mm")
-    written = ", ".join(str(p.relative_to(ROOT)) for p in (stl_path, step_path, obj_path, png_path))
+    written = ", ".join(str(p.relative_to(ROOT)) for p in paths.values())
     print(f"wrote:  {written}")
 
     if args.view:

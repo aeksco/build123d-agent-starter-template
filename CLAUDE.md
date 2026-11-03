@@ -8,22 +8,23 @@ write or edit a model in `models/`. Don't re-create the scaffolding.
 
 ```sh
 make setup              # once: uv sync (Python 3.12 venv in .venv)
-make                    # export build/example.{stl,step,obj,png}
+make                    # export build/{stl,step,obj,png}/example.*
 make MODEL=<name>       # export models/<name>.py
 make list               # list models
 make clean              # delete build/
 make view MODEL=<name>  # push to OCP viewer (optional; needs viewer running)
 ```
 
-Outputs land in `build/` (gitignored): `<name>.stl` for slicers, `<name>.step`
-for CAD, `<name>.obj` for mesh tools, `<name>.png` an isometric render. Look at
-the PNG to check the shape visually.
+Outputs land in per-type subdirectories of `build/` (gitignored):
+`build/stl/<name>.stl` for slicers, `build/step/<name>.step` for CAD,
+`build/obj/<name>.obj` for mesh tools, `build/png/<name>.png` an isometric
+render. Look at the PNG to check the shape visually.
 
 ## Layout
 
 ```
 models/<name>.py     one file per part; must define build() -> Part
-scripts/export.py    generic exporter; imports models.<name>, calls build(), writes STL+STEP+OBJ+PNG
+scripts/export.py    generic exporter; imports models.<name>, calls build(), writes build/<ext>/<name>.<ext>
 scripts/render.py    shaded isometric PNG render (numpy z-buffer, headless)
 Makefile             thin wrapper around the exporter
 pyproject.toml       deps managed by uv (build123d, numpy, pillow; ocp-vscode as dev dep)

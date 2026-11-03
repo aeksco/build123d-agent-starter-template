@@ -21,12 +21,12 @@ Requires [uv](https://docs.astral.sh/uv/) and make.
 
 ```sh
 make setup              # install deps into .venv (run once)
-make                    # export build/example.{stl,step,obj,png}
+make                    # export build/{stl,step,obj,png}/example.*
 make MODEL=mypart       # export models/mypart.py
-make stl MODEL=mypart   # export only if build/mypart.stl is stale
-make step MODEL=mypart  # export only if build/mypart.step is stale
-make obj MODEL=mypart   # export only if build/mypart.obj is stale
-make png MODEL=mypart   # export only if build/mypart.png is stale
+make stl MODEL=mypart   # export only if build/stl/mypart.stl is stale
+make step MODEL=mypart  # export only if build/step/mypart.step is stale
+make obj MODEL=mypart   # export only if build/obj/mypart.obj is stale
+make png MODEL=mypart   # export only if build/png/mypart.png is stale
 make view MODEL=mypart  # export and show in the OCP viewer (needs it running)
 make list               # list available models
 make clean              # delete build/

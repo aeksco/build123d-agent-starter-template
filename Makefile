@@ -4,15 +4,17 @@ RUN   := uv run python
 
 .PHONY: all stl step obj png setup view clean list help
 
-all: build/$(MODEL).stl build/$(MODEL).step build/$(MODEL).obj build/$(MODEL).png ## Export STL + STEP + OBJ + isometric PNG for MODEL (default: example)
+OUTPUTS := build/stl/$(MODEL).stl build/step/$(MODEL).step build/obj/$(MODEL).obj build/png/$(MODEL).png
 
-stl: build/$(MODEL).stl ## Export STL only
-step: build/$(MODEL).step ## Export STEP only
-obj: build/$(MODEL).obj ## Export OBJ only
-png: build/$(MODEL).png ## Export isometric render only
+all: $(OUTPUTS) ## Export STL + STEP + OBJ + isometric PNG for MODEL (default: example)
+
+stl: build/stl/$(MODEL).stl ## Export STL only
+step: build/step/$(MODEL).step ## Export STEP only
+obj: build/obj/$(MODEL).obj ## Export OBJ only
+png: build/png/$(MODEL).png ## Export isometric render only
 
 # All outputs come from one run; rebuild when the model or exporter changes.
-build/$(MODEL).stl build/$(MODEL).step build/$(MODEL).obj build/$(MODEL).png: models/$(MODEL).py scripts/export.py scripts/render.py
+$(OUTPUTS): models/$(MODEL).py scripts/export.py scripts/render.py
 	$(RUN) scripts/export.py $(MODEL)
 
 setup: ## Install dependencies into .venv
