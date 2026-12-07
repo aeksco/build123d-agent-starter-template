@@ -37,7 +37,7 @@ One exporter run writes all four files, so `stl`, `step`, `obj` and `png` each
 rebuild everything when the model is out of date.
 
 Add a part by copying `models/example.py`; each model defines `build()`.
-See `CLAUDE.md` for conventions (written for AI agents, useful for humans too).
+See `AGENTS.md` for conventions (written for AI agents, useful for humans too).
 
 To reuse as a template: copy this folder, delete `.git`, `build/` and `.venv/`, rename the project in `pyproject.toml`, and replace `models/example.py`.
 
